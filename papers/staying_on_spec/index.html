@@ -397,215 +397,228 @@ These contributions facilitate real-time monitoring of complex temporal logic sp
   }
 </style>
 
-<!-- Drop-in replacement: everything between <section class="section" id="reachability"> and its closing </section> -->
 
+
+<!-- drop in -->
 <style>
-  #reachability {
-    --pink:#e5558a; --purple:#7b4fc4; --yellow:#f2b705; --teal:#14a39a;
-    --ink:#363636; --muted:#6b7280; --line:#e5e7eb; --bg-subtle:#f8f9fa;
-  }
-
-  /* ── Problem → Solution row ── */
-  #reachability .tension-row {
-    display: grid;
-    grid-template-columns: 1fr 40px 1fr;
-    gap: 0;
-    align-items: stretch;
-    margin: 0.5rem 0 2.5rem;
-  }
-  #reachability .tension-card {
-    padding: 1.5rem 1.75rem;
-    border-radius: 12px;
-    border: 1px solid var(--line);
+  /* ── Algorithm card ── */
+  #reachability .algo-card {
     background: #fff;
-    position: relative;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 1.5rem 0 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
   }
-  #reachability .tension-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
-    border-radius: 12px 12px 0 0;
+  #reachability .algo-header {
+    background: linear-gradient(135deg, #7b4fc4 0%, #5b3a9e 100%);
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-  #reachability .card-problem::before { background: var(--pink); }
-  #reachability .card-solution::before { background: linear-gradient(90deg, var(--purple), var(--teal)); }
-  #reachability .tension-card h4 {
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  #reachability .algo-header h4 {
+    color: #fff;
+    font-size: 0.88rem;
     font-weight: 700;
-    margin-bottom: 0.6rem;
-  }
-  #reachability .card-problem h4 { color: var(--pink); }
-  #reachability .card-solution h4 { color: var(--purple); }
-  #reachability .tension-card p {
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: var(--muted);
+    letter-spacing: 0.03em;
     margin: 0;
   }
-  #reachability .tension-card p strong { color: var(--ink); }
-  #reachability .tension-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  #reachability .tension-arrow svg {
-    width: 28px;
-    height: 28px;
-    color: var(--purple);
-    opacity: 0.5;
-  }
-
-  /* ── Pipeline cards ── */
-  #reachability .pipeline-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
+  #reachability .algo-header .algo-badge {
+    font-size: 0.68rem;
     font-weight: 600;
-    margin-bottom: 1rem;
-    text-align: center;
-  }
-  #reachability .pipeline {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin-bottom: 2rem;
-    position: relative;
-  }
-  /* Connecting line behind cards */
-  #reachability .pipeline::before {
-    content: '';
-    position: absolute;
-    top: 36px;
-    left: calc(12.5% + 24px);
-    right: calc(12.5% + 24px);
-    height: 2px;
-    background: linear-gradient(90deg, var(--pink), var(--purple), var(--teal), var(--yellow));
-    opacity: 0.25;
-    z-index: 0;
-  }
-  #reachability .step {
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
-  #reachability .step-dot {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 0.9rem;
-    font-size: 1.25rem;
-    border: 2px solid var(--line);
-    background: #fff;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  #reachability .step:hover .step-dot {
-    transform: translateY(-3px);
-  }
-  #reachability .step:nth-child(1) .step-dot { border-color: var(--pink); box-shadow: 0 4px 16px rgba(229,85,138,0.10); }
-  #reachability .step:nth-child(2) .step-dot { border-color: var(--purple); box-shadow: 0 4px 16px rgba(123,79,196,0.10); }
-  #reachability .step:nth-child(3) .step-dot { border-color: var(--teal); box-shadow: 0 4px 16px rgba(20,163,154,0.10); }
-  #reachability .step:nth-child(4) .step-dot { border-color: var(--yellow); box-shadow: 0 4px 16px rgba(242,183,5,0.10); }
-
-  #reachability .step-num {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    background: rgba(255,255,255,0.12);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  #reachability .algo-body {
+    padding: 1.5rem 1.75rem 1.25rem;
+  }
+
+  /* Require block */
+  #reachability .algo-require {
+    background: #f8f7fb;
+    border: 1px solid #ede5f7;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--muted, #6b7280);
+  }
+  #reachability .algo-require .req-label {
+    font-weight: 700;
+    color: #7b4fc4;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
     margin-bottom: 0.3rem;
   }
-  #reachability .step:nth-child(1) .step-num { color: var(--pink); }
-  #reachability .step:nth-child(2) .step-num { color: var(--purple); }
-  #reachability .step:nth-child(3) .step-num { color: var(--teal); }
-  #reachability .step:nth-child(4) .step-num { color: var(--yellow); }
 
-  #reachability .step h5 {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 0.35rem;
+  /* Steps */
+  #reachability .algo-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    counter-reset: algo-step;
   }
-  #reachability .step p {
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: var(--muted);
-    margin: 0;
-  }
-  #reachability .step code {
-    font-size: 0.78rem;
-    background: rgba(123,79,196,0.07);
-    color: var(--purple);
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-family: 'Courier New', monospace;
-  }
-
-  /* ── Guarantee callout ── */
-  #reachability .guarantee-box {
+  #reachability .algo-steps li {
+    counter-increment: algo-step;
     display: flex;
     align-items: flex-start;
-    gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    border-radius: 10px;
-    background: linear-gradient(135deg, rgba(123,79,196,0.04), rgba(20,163,154,0.04));
-    border: 1px solid rgba(123,79,196,0.12);
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #363636;
   }
-  #reachability .guarantee-icon {
+  #reachability .algo-steps li:last-child {
+    border-bottom: none;
+  }
+  #reachability .algo-steps li::before {
+    content: counter(algo-step);
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: rgba(123,79,196,0.1);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
-    color: var(--purple);
-    margin-top: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-top: 1px;
   }
-  #reachability .guarantee-text {
-    font-size: 0.88rem;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-  #reachability .guarantee-text strong { color: var(--ink); }
-  #reachability .guarantee-math {
-    display: inline-block;
-    background: rgba(123,79,196,0.06);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.88rem;
-    color: var(--purple);
-    margin: 0 2px;
+  /* Color-code each step number */
+  #reachability .algo-steps li:nth-child(1)::before { background: rgba(229,85,138,0.10); color: #e5558a; }
+  #reachability .algo-steps li:nth-child(2)::before { background: rgba(123,79,196,0.10); color: #7b4fc4; }
+  #reachability .algo-steps li:nth-child(3)::before { background: rgba(20,163,154,0.10); color: #14a39a; }
+  #reachability .algo-steps li:nth-child(4)::before { background: rgba(0,130,200,0.10); color: #0082c8; }
+  #reachability .algo-steps li:nth-child(5)::before { background: rgba(242,183,5,0.10); color: #c89200; }
+
+  #reachability .algo-steps .comment {
+    color: var(--muted, #6b7280);
+    font-size: 0.78rem;
+    font-style: italic;
+    margin-left: 0.3rem;
   }
 
-  /* ── Responsive ── */
-  @media (max-width: 768px) {
-    #reachability .tension-row {
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-    }
-    #reachability .tension-arrow {
-      justify-content: center;
-      padding: 0;
-    }
-    #reachability .tension-arrow svg { transform: rotate(90deg); }
-    #reachability .pipeline {
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    #reachability .pipeline::before { display: none; }
-    #reachability .guarantee-box { flex-direction: column; }
+  /* Return block */
+  #reachability .algo-return {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    background: linear-gradient(135deg, rgba(123,79,196,0.05), rgba(20,163,154,0.04));
+    border: 1px solid rgba(123,79,196,0.14);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: #363636;
   }
-  @media (max-width: 480px) {
-    #reachability .pipeline { grid-template-columns: 1fr; }
+  #reachability .algo-return .ret-icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(123,79,196,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    margin-top: 1px;
+  }
+  #reachability .algo-return .ret-label {
+    font-weight: 700;
+    color: #7b4fc4;
+  }
+
+  /* Make MathJax inline fragments not break the flow */
+  #reachability .algo-card mjx-container {
+    display: inline !important;
+    font-size: 0.95em !important;
+  }
+
+  @media (max-width: 600px) {
+    #reachability .algo-body { padding: 1rem 1.1rem 1rem; }
+    #reachability .algo-steps li { font-size: 0.82rem; }
   }
 </style>
+
+
+<!-- ── Algorithm card ── -->
+<div class="algo-card">
+
+  <div class="algo-header">
+    <h4>Reachability with Real-World Disturbances</h4>
+    <span class="algo-badge">Algorithm 1</span>
+  </div>
+
+  <div class="algo-body">
+
+    <!-- Require -->
+    <div class="algo-require">
+      <span class="req-label">Require</span>
+      Real-world experimental data $\{\delta_r^{(i)}\}_{i=1}^L$, &ensp;
+      simulator $\Xi$, &ensp;
+      initial-state distribution $\mu_{\mathcal{X}_0}$, &ensp;
+      number of samples $N$, &ensp;
+      confidence level $\beta$
+    </div>
+
+    <!-- Steps -->
+    <ol class="algo-steps">
+      <li>
+        <span>
+          Extract disturbance realizations
+          $\{s^{(i)}\}_{i=1}^K$ from $\{\delta_r^{(i)}\}_{i=1}^L$
+        </span>
+      </li>
+      <li>
+        <span>
+          Build support $S_{\mathcal{D}}$ and set
+          $\mu_{\mathcal{D}} = \mathcal{U}(S_{\mathcal{D}})$
+          <span class="comment">▹ empirical extrema, uniform over box</span>
+        </span>
+      </li>
+      <li>
+        <span>
+          Draw
+          $x_{01},\dots,x_{0N} \overset{\text{i.i.d.}}{\sim} \mu_{\mathcal{X}_0}$
+          &ensp;and&ensp;
+          $d_1,\dots,d_N \overset{\text{i.i.d.}}{\sim} \mu_{\mathcal{D}}$
+        </span>
+      </li>
+      <li>
+        <span>
+          Simulate trajectories&ensp;
+          $\delta^{(i)} = \Xi(t;\, t_0,\, x_{0i},\, d_i)$&ensp; for $i = 1,\dots,N$
+        </span>
+      </li>
+      <li>
+        <span>Compute reachable set $\mathcal{R}_t$</span>
+      </li>
+    </ol>
+
+    <!-- Return -->
+    <div class="algo-return">
+      <span class="ret-icon">↩</span>
+      <span>
+        <span class="ret-label">Return&ensp;</span>
+        $\mathcal{R}_t$ &ensp;with guarantee&ensp;
+        $P^{\triangle}\!\bigl(P(\delta \in \mathcal{R}_t) \ge 1 - \epsilon_{\mathcal{R}_t}\bigr) \ge 1 - \beta$
+      </span>
+    </div>
+
+  </div>
+</div>
 
 <section class="section" id="reachability">
 <div class="container is-max-desktop">
@@ -636,50 +649,8 @@ These contributions facilitate real-time monitoring of complex temporal logic sp
     </div>
   </div>
 
-  <!-- Pipeline -->
-  <div class="pipeline-label">Pipeline</div>
-  <div class="pipeline">
-
-    <div class="step">
-      <div class="step-dot">🧪</div>
-      <div class="step-num">Step 1</div>
-      <h5>Collect</h5>
-      <p>Extract disturbance samples <code>{s⁽ⁱ⁾}</code> from limited real-world experiments</p>
-    </div>
-
-    <div class="step">
-      <div class="step-dot">📦</div>
-      <div class="step-num">Step 2</div>
-      <h5>Bound</h5>
-      <p>Compute per-component extrema to form support <code>S_D</code>; assume uniform distribution</p>
-    </div>
-
-    <div class="step">
-      <div class="step-dot">⚡</div>
-      <div class="step-num">Step 3</div>
-      <h5>Simulate</h5>
-      <p>Sample <code>(x₀, d)</code> i.i.d. and run <em>N</em>&nbsp;trajectories through simulator&nbsp;<code>Ξ</code></p>
-    </div>
-
-    <div class="step">
-      <div class="step-dot">🛡️</div>
-      <div class="step-num">Step 4</div>
-      <h5>Certify</h5>
-      <p>Compute minimum-volume reachable set <code>R_t</code> with PAC-style confidence bound</p>
-    </div>
-
-  </div>
-
-  <!-- Guarantee -->
-  <div class="guarantee-box">
-    <div class="guarantee-icon">✓</div>
-    <div class="guarantee-text">
-      <strong>Statistical guarantee:&nbsp;</strong>
-      The reachable set satisfies
-      <span class="guarantee-math">$P^\triangle\!\bigl(P(\delta \!\in\! \mathcal{R}_t) \ge 1-\epsilon\bigr) \ge 1-\beta$</span>
-       — with confidence $1\!-\!\beta$, at least a $1\!-\!\epsilon$ fraction of future trajectories are captured.
-    </div>
-  </div>
+  <!-- Algorithm -->
+  <!-- paste the algo-card HTML from above here -->
 
 </div>
 </div>
