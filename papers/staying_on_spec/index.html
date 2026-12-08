@@ -2,153 +2,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Staying on Spec: Real-Time Monitoring under Uncertainty with a Maritime Case Study</title>
-<meta name="description" content="A real-time monitoring framework that uses data-driven reachable sets to evaluate complex task and safety specifications under uncertainty, demonstrated on maritime navigation.">
-<meta name="author" content="Elizabeth Dietrich, Hanna Krasowski, Emir Cem Gezer, Roger Skjetne, Asgeir Johan Sørensen, Murat Arcak">
-<meta name="citation_title" content="Staying on Spec: Real-Time Monitoring under Uncertainty with a Maritime Case Study">
-<meta name="citation_author" content="Dietrich, Elizabeth">
-<meta name="citation_author" content="Krasowski, Hanna">
-<meta name="citation_author" content="Gezer, Emir Cem">
-<meta name="citation_author" content="Skjetne, Roger">
-<meta name="citation_author" content="Sørensen, Asgeir Johan">
-<meta name="citation_author" content="Arcak, Murat">
-<meta name="theme-color" content="#a84a6c">
-<link rel="icon" href="static/images/boat.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-<style>
-:root{
-  --ink:#2e2a2c; --muted:#6f676b; --water:#fbf7f8; --line:#ebe3e6; --paper:#fff;
-  --pink:#d98ba6; --deep:#a84a6c;
-  /* same method colors as the paper's figures */
-  --pac:#f2b705; --stl:#14a39a; --tcpa:#7b4fc4;
-  --stripe:linear-gradient(90deg,var(--pink) 25%,var(--tcpa) 0 50%,var(--pac) 0 75%,var(--stl) 0);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3,nav{font-family:"Outfit","Source Sans 3",sans-serif;line-height:1.15}
-h1{font-size:clamp(2.2rem,5.4vw,3.9rem);margin:0 0 20px;max-width:32ch;text-wrap:balance;font-weight:700}
-h2{font-size:clamp(1.7rem,3.2vw,2.3rem);margin:0 0 16px;font-weight:600}
-h3{font-size:1.3rem;margin:36px 0 8px;font-weight:600}
-a{color:#0b6f69}
-:focus-visible{outline:3px solid var(--tcpa);outline-offset:2px}
-.wrap{width:min(1080px,100% - 32px);margin:0 auto}
-p,.text li{max-width:70ch}
-section{padding:64px 0}
-.tint{background:var(--water)}
-nav{position:sticky;top:0;z-index:5;background:var(--ink);font-size:1.05rem}
-nav .wrap{display:flex;gap:24px;overflow-x:auto;white-space:nowrap}
-nav a{color:#fff;text-decoration:none;padding:14px 0}
-nav a:hover{color:var(--pac)}
-header{background:var(--water);padding:64px 0 40px;border-bottom:4px solid var(--pac)}
-.authors{font-size:1.15rem;margin:0 0 4px;max-width:none}
-.authors a{color:var(--ink)}
-.affil{max-width:none;color:var(--muted);margin:0 0 4px;font-size:1rem}
-.venue{font-weight:700;margin:16px 0 20px}
-.links{display:flex;flex-wrap:wrap;gap:12px}
-.btn{background:var(--ink);color:#fff;text-decoration:none;padding:9px 22px;border-radius:6px;font-weight:600;border:2px solid var(--ink)}
-.btn.alt{background:transparent;color:var(--ink)}
-.video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--ink)}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-figure{margin:28px 0}
-figure img{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff}
-figcaption{color:var(--muted);font-size:.95rem;margin:10px auto 0;max-width:75ch}
-.claims{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
-.claims div{border-top:4px solid var(--pac);padding-top:12px}
-.claims strong{display:block;font:600 1.5rem/1.2 "Outfit",sans-serif;margin-bottom:4px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
-/* demo */
-.demo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:start}
-#sea{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:grab}
-.controls label{display:block;font-weight:600;margin-bottom:14px}
-.controls input{display:block;width:100%;accent-color:var(--ink)}
-.readout{border-top:1px solid var(--line);padding:12px 0}
-.readout b{display:flex;justify-content:space-between;gap:12px}
-.readout span{font-variant-numeric:tabular-nums}
-.stl{border-left:6px solid var(--stl);padding-left:12px}
-.pac{border-left:6px solid var(--pac);padding-left:12px}
-.small{font-size:.95rem;color:var(--muted)}
-.math{overflow-x:auto;overflow-y:hidden}
-/* results */
-.toggle button{font:600 1rem "Source Sans 3",sans-serif;padding:8px 20px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-.toggle button:first-child{border-radius:6px 0 0 6px}
-.toggle button:last-child{border-radius:0 6px 6px 0;margin-left:-2px}
-.toggle button[aria-pressed=true]{background:var(--ink);color:#fff}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;margin:20px 0;font-variant-numeric:tabular-nums;min-width:600px}
-th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
-thead th{border-bottom:2px solid var(--ink);font-size:.95rem}
-#rows th{padding-top:24px;font:600 1.2rem "Outfit",sans-serif}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
-.bar{display:inline-block;height:10px;margin-left:10px;border-radius:2px;vertical-align:middle}
-pre{background:var(--ink);color:#fff;padding:20px;border-radius:8px;overflow-x:auto;font-size:.85rem}
-footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
- 
-/* pink theme */
-a{color:var(--deep)}
-nav{background:#fff;border-bottom:1px solid var(--line)}
-nav .wrap{justify-content:safe center}
-nav a{color:var(--ink);font-weight:600}
-nav a:hover{color:var(--deep)}
-header{text-align:center;border:0;position:relative;padding:60px 0 44px;background:linear-gradient(#ffdcea,var(--water))}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--stripe)}
-h1{margin:0 auto 22px;max-width:26ch;font-size:clamp(2rem,4.6vw,3.3rem)}
-header p,header p.venue{margin-left:auto;margin-right:auto}
-.authors{max-width:none}
-.authors a{color:var(--deep)}
-.links{justify-content:center}
-.btn{background:var(--deep);border-color:var(--deep);color:#fff;border-radius:999px;cursor:pointer;font:600 1rem "Source Sans 3",sans-serif}
-.btn.alt{background:#fff;color:var(--deep)}
-h2{text-align:center;margin-bottom:28px}
-h2::after{content:"";display:block;width:96px;height:5px;border-radius:3px;margin:12px auto 0;background:var(--stripe)}
-.text>p,.text>ol,.text>h3,ul.text{max-width:760px;margin-left:auto;margin-right:auto}
-#method h3{color:var(--tcpa)}
-.video{border-radius:18px;box-shadow:0 0 0 6px #ffdcea}
-.claims{text-align:center;gap:20px}
-.claims div{border:0;border-radius:18px;padding:20px;background:var(--water)}
-.claims strong{color:var(--deep)}
-.claims div:nth-child(2){background:#f2ecfb}.claims div:nth-child(2) strong{color:var(--tcpa)}
-.claims div:nth-child(3){background:#e6f6f4}.claims div:nth-child(3) strong{color:#0b756e}
-.claims p{margin:0}
-#demo>.wrap>p,#results>.wrap>p{margin-left:auto;margin-right:auto;text-align:center}
-figure img{border-radius:12px}
-#sea{border-radius:18px;border-width:2px}
-.controls input{accent-color:var(--pink)}
-.toggle{text-align:center}
-.toggle button{border-color:var(--deep);color:var(--deep)}
-.toggle button:first-child{border-radius:999px 0 0 999px}
-.toggle button:last-child{border-radius:0 999px 999px 0}
-.toggle button[aria-pressed=true]{background:var(--deep)}
-.card{background:#fff;border-radius:18px;padding:8px 22px;margin:20px 0}
-.card table{margin:8px 0}
-.two figure{background:#fff;border-radius:18px;padding:16px}
-thead th{border-bottom-color:var(--pink)}
-pre{background:var(--water);color:var(--ink);border:2px solid var(--line);border-radius:14px}
- 
-/* restraint: neutrals plus one soft pink */
-header{background:var(--water);border-bottom:1px solid var(--line)}
-header::after,h2::after{display:none}
-.authors a{color:var(--ink)}
-#method h3{color:var(--ink)}
-.video{box-shadow:none}
-.claims div,.claims div:nth-child(n){background:none;border-top:2px solid var(--pink);border-radius:0;padding:16px 8px 0}
-.claims strong,.claims div:nth-child(n) strong{color:var(--ink)}
-.stl{border-left-color:var(--muted)}
-.pac{border-left-color:var(--pink)}
-.controls input{accent-color:var(--deep)}
-thead th{border-bottom-color:var(--ink)}
-.ours{background:#faeef2}
-.ours td:first-child{font-weight:700;padding-left:8px}
-td:first-child{padding-left:8px}
-pre{background:var(--water);border-width:1px}
-@media(max-width:800px){.claims,.two,.demo{grid-template-columns:1fr}section{padding:44px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+ <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <!-- TODO: Replace with your paper title and author names -->
+  <meta name="title" content="Staying on Spec: Real-Time Monitoring under Uncertainty with a Maritime Case Study - Dietrich, Krasowski, Gezer, Skjetne, Sørensen, Arcak">
+  <!-- TODO: Write a compelling 150-160 character description of your research -->
+  <meta name="description" content="A real-time monitoring framework that uses data-driven reachable sets to evaluate complex task and safety specifications under uncertainty, demonstrated on maritime navigation.">
+  <!-- TODO: List all authors -->
+  <meta name="author" content="Elizabeth Dietrich*, Hanna Krasowski*, Emir Cem Gezer, Roger Skjetne, Asgeir Johan Sørensen, Murat Arcak">
+   <!-- <meta name="robots" content="index, follow"> -->
+  <meta name="language" content="English">
+  
+<!-- Academic/Research Specific -->
+<!-- <meta name="citation_publication_date" content="2026"> -->
+<!-- TODO: Add venue if/when the paper is published somewhere other than arXiv -->
+<!-- <meta name="citation_conference_title" content="CONFERENCE_NAME"> -->
+<!-- <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.02811"> -->
+
+  
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+
+  <!-- TODO: Replace with your paper title and authors -->
+  <title>Staying on Spec: Real-Time Monitoring under Uncertainty with a Maritime Case Study </title>
+  
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/boat.png">
+  <link rel="apple-touch-icon" href="static/images/boat.png">
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    #overview, #qualitative-comparisons, #reachability, #maritime {
+      scroll-margin-top: 1.5rem;
+    }
+    .title.is-3 {
+      display: inline-block;
+    }
+    .title.is-3::after {
+      width: 100%;
+    }
+    @media screen and (min-width: 900px) {
+      #overview .title.is-3 {
+        font-size: 1.6rem;
+      }
+    }
+    @media screen and (min-width: 1200px) {
+      #overview .container.is-max-desktop,
+      #reachability .container.is-max-desktop,
+      #maritime .container.is-max-desktop,
+      #qualitative-comparisons .container.is-max-desktop {
+        max-width: 1200px;
+      }
+    }
+  </style>
+
+  <!-- MathJax for rendering LaTeX math -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  
+  
+  <!-- Website/Organization Structured Data -->
+  <!--  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "INSTITUTION_OR_LAB_NAME",
+    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
+    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
+    "sameAs": [
+      "https://twitter.com/YOUR_TWITTER_HANDLE",
+      "https://github.com/YOUR_GITHUB_USERNAME"
+    ]
+  }
+  </script>-->
 </style>
 </head>
 <body>
