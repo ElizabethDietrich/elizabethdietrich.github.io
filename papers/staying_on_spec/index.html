@@ -541,34 +541,67 @@ This case study demonstrates the use of pacSTL when combining formalized traffic
 </section>
     
 
-<section class="section" id="qualitative-comparisons">
-<div class="container is-max-desktop">
-<div class="columns is-centered">
-<div class="column is-full">
-<h2 class="title is-3">Qualitative Comparisons</h2>
-<div class="content has-text-justified">
-<p>
-     <!-- <b>Baseline</b> (left) vs. <b>Our Method</b> (right) | <span style="color: rgb(207, 12, 12);">Playspeed <span>&times</span> 2</span> -->
-</p>
-</div>
-</div>
-</div>
-</div>
- 
-<!-- Pair 1 -->
-<!--
-<div class="container" style="max-width: 100%; padding: 0 20px;">
-  <div class="video-pair-horizontal">
-    <video class="video-no-border comparison-video" autoplay muted loop playsinline>
-      <source src="static/videos/comparisons/colected/1_base_2021.10.06.04.07.24_veh-49_00776_01719_5d392fa38ff65c3f.mp4" type="video/mp4">
-    </video>
-    <video class="video-no-border comparison-video" autoplay muted loop playsinline>
-      <source src="static/videos/comparisons/colected/1_ours_2021.10.06.04.07.24_veh-49_00776_01719_5d392fa38ff65c3f.mp4" type="video/mp4">
-    </video>
+<section id="results" class="sos tint"><div class="wrap">
+  <h2>Results on the physical testbed</h2>
+  <p>A 1:32 scale tugboat (ego) and a 1:90 scale drillship ran head-on and crossing configurations, with and without waves. We compare pacSTL with standard STL on the set centers, and with time to closest point of approach (TCPA).</p>
+  <div class="toggle" role="group" aria-label="Water condition">
+    <button type="button" data-c="0" aria-pressed="false">Still water</button><button type="button" data-c="1" aria-pressed="true">Waves</button>
   </div>
-</div>
--->
-</section>
+  <div class="sos-card"><table>
+    <thead><tr><th>Method</th><th>Collision rate (lower is better)</th><th>Detection rate (higher is better)</th><th>Time to evasion</th><th>Encounters</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div class="two">
+    <figure><img src="static/images/fig_robustness_comparison.png" alt="Robustness over time for pacSTL, STL and TCPA in head-on encounters">
+      <figcaption>Head-on robustness: pacSTL (yellow), STL (teal), TCPA (purple). Solid is still water, dashed is waves.</figcaption></figure>
+    <figure><img src="static/images/fig_robustness_intervals.png" alt="pacSTL robustness intervals over time in still water and waves">
+      <figcaption>pacSTL robustness intervals over 8 head-on encounters: waves (yellow) and still water (teal).</figcaption></figure>
+  </div>
+  <div class="two text">
+    <div>
+      <h3>Do the offline sets hold up in the water?</h3>
+      <p>In 60 wave trials, only two measured disturbances fell outside the support used for reachability. A support violation does not necessarily mean a reachable set violation.</p>
+      <p>Assuming no distribution shift, the reachable tubes attain \(\epsilon\in[0.026, 0.045]\) in still water and \([0.029, 0.044]\) in waves, with \(\beta=10^{-9}\).</p>
+      <figure><img src="static/images/fig_disturbance_support.png" alt="Measured surge and sway disturbances plotted against the support box">
+        <figcaption>Measured surge and sway disturbances (purple) and the support (teal).</figcaption></figure>
+    </div>
+    <div>
+      <h3>Ablations</h3>
+      <p><b>A harder specification.</b> Detecting the onset of an encounter, pacSTL kept a 100% detection rate with a mean time to evasion of 6.7 s. STL detected it only sporadically.</p>
+      <p><b>Time horizon.</b> Raising \(t_h\) from 10 to 20 moved mean time to evasion from 6.8 s to 4.0 s, with no added computation.</p>
+      <p><b>Vessel type.</b> With the large vessel as ego, mean time to evasion went from 6.8 s to 8.5 s.</p>
+      <p><b>Runtime.</b> Evaluating the optimization problems takes about 0.15 to 0.6 s in a straightforward Python implementation.</p>
+    </div>
+  </div>
+</div></section>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  // [time to evasion, collision rate, detection rate, encounters] for [still water, waves]
+  const data={
+    'Head-on':{pacSTL:[[4.70,0,1,8],[5.54,0,1,8]],STL:[[7.80,0,.5,6],[8.64,.38,.75,8]],TCPA:[[4.00,0,1,12],[2.95,.1,.9,10]]},
+    'Crossing':{pacSTL:[[4.04,0,1,12],[5.61,0,1,12]],STL:[[6.18,.07,1,14],[5.50,.08,1,12]],TCPA:[[4.95,0,1,8],[4.89,0,1,10]]}
+  };
+  const col={pacSTL:'#a84a6c',STL:'#bdb4b8',TCPA:'#bdb4b8'};
+  const cell=(v,m)=>'<td>'+v.toFixed(2)+'<span class="bar" style="width:'+(v*110)+'px;background:'+col[m]+'"></span></td>';
+  function table(c){
+    let out='';
+    for(const [enc,methods] of Object.entries(data)){
+      out+='<tr><th colspan="5">'+enc+' encounters</th></tr>';
+      for(const [m,v] of Object.entries(methods)){
+        const [t,cr,dr,n]=v[c];
+        out+='<tr'+(m==='pacSTL'?' class="ours"':'')+'><td>'+m+'</td>'+cell(cr,m)+cell(dr,m)+'<td>'+t.toFixed(2)+' s</td><td>'+n+'</td></tr>';
+      }
+    }
+    $('rows').innerHTML=out;
+  }
+  const buttons=document.querySelectorAll('.toggle button');
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+    buttons.forEach(o=>o.setAttribute('aria-pressed',o===b));table(+b.dataset.c);
+  }));
+  table(1);
+})();
+</script>
 
 
 
