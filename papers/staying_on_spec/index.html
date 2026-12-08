@@ -1,5 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+.sos{--ink:#2e2a2c;--muted:#6f676b;--tint:#fbf7f8;--line:#ebe3e6;--pink:#d98ba6;--deep:#a84a6c;color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif;text-align:left}
+.sos *{box-sizing:border-box}
+.sos .wrap{width:min(1080px,100% - 32px);margin:0 auto}
+section.sos{padding:64px 0;background:#fff}
+section.sos.tint{background:var(--tint)}
+.sos h1,.sos h2,.sos h3,.sos-nav{font-family:"Outfit","Source Sans 3",sans-serif;line-height:1.15;color:var(--ink)}
+.sos h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:700;max-width:26ch;margin:0 auto 22px;text-wrap:balance}
+.sos h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:600;text-align:center;margin:0 0 28px}
+.sos h3{font-size:1.3rem;font-weight:600;margin:36px 0 8px}
+.sos p{margin:0 0 1em;max-width:70ch}
+.sos ol{margin:0 0 1em 1.4em}
+.sos ul{list-style:disc;margin:0 0 1em 1.4em}
+.sos a{color:var(--deep)}
+.sos .text>p,.sos .text>ol,.sos .text>h3,.sos ul.text{max-width:760px;margin-left:auto;margin-right:auto}
+.sos.sos-nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.sos-nav .wrap{display:flex;gap:24px;justify-content:safe center;overflow-x:auto;white-space:nowrap}
+.sos.sos-nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:14px 0}
+header.sos{text-align:center;padding:60px 0 44px;background:var(--tint);border-bottom:1px solid var(--line)}
+header.sos p{margin:0 auto 4px;max-width:none}
+header.sos .authors a{color:var(--ink);text-decoration:underline}
+.sos .affil{color:var(--muted);font-size:1rem}
+header.sos p.venue{font-weight:700;margin:16px auto 20px}
+.sos .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sos .btn{display:inline-block;background:var(--deep);border:2px solid var(--deep);color:#fff;border-radius:999px;padding:9px 22px;font:600 1rem "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
+.sos .btn.alt{background:#fff;color:var(--deep)}
+.sos .sos-video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--ink)}
+.sos .sos-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sos .claims{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;text-align:center}
+.sos .claims div{border-top:2px solid var(--pink);padding:16px 8px 0}
+.sos .claims strong{display:block;font:600 1.5rem/1.2 "Outfit",sans-serif;color:var(--ink)}
+.sos figure{margin:28px 0}
+.sos figure img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:12px;background:#fff}
+.sos figcaption{color:var(--muted);font-size:.95rem;margin:10px auto 0;max-width:75ch}
+.sos .math{overflow-x:auto;overflow-y:hidden}
+.sos .two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.sos .two figure{background:#fff;border-radius:18px;padding:16px}
+#demo>.wrap>p,#results>.wrap>p{margin-left:auto;margin-right:auto;text-align:center}
+.sos .demo-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:start}
+.sos #sea{width:100%;height:auto;background:#fff;border:2px solid var(--line);border-radius:18px;touch-action:none;cursor:grab}
+.sos .controls label{display:block;font-weight:600;margin-bottom:14px}
+.sos .controls input{display:block;width:100%;accent-color:var(--deep)}
+.sos .readout{border-top:1px solid var(--line);border-left:6px solid var(--muted);padding:12px 0 12px 12px}
+.sos .readout.pac{border-left-color:var(--pink)}
+.sos .readout b{display:flex;justify-content:space-between;gap:12px}
+.sos .note{font-size:.95rem;color:var(--muted)}
+.sos .toggle{text-align:center}
+.sos .toggle button{font:600 1rem "Source Sans 3",sans-serif;padding:8px 20px;border:2px solid var(--deep);background:#fff;color:var(--deep);cursor:pointer}
+.sos .toggle button:first-child{border-radius:999px 0 0 999px}
+.sos .toggle button:last-child{border-radius:0 999px 999px 0;margin-left:-2px}
+.sos .toggle button[aria-pressed=true]{background:var(--deep);color:#fff}
+.sos .sos-card{overflow-x:auto;background:#fff;border-radius:18px;padding:8px 22px;margin:20px 0}
+.sos table{border-collapse:collapse;width:100%;min-width:600px;font-variant-numeric:tabular-nums}
+.sos th,.sos td{text-align:left;padding:9px 12px 9px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
+.sos thead th{border-bottom:2px solid var(--ink);font-size:.95rem}
+.sos #rows th{padding-top:24px;font:600 1.2rem "Outfit",sans-serif}
+.sos .ours{background:#faeef2}
+.sos .ours td:first-child{font-weight:700}
+.sos .bar{display:inline-block;height:10px;margin-left:10px;border-radius:2px;vertical-align:middle}
+.sos pre{background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;overflow-x:auto;font-size:.85rem}
+footer.sos{padding:32px 0;background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media(max-width:800px){.sos .claims,.sos .two,.sos .demo-grid{grid-template-columns:1fr}section.sos{padding:44px 0}}
+</style>
+  
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -190,80 +256,23 @@
   </div>
 
   <main id="main-content">
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-1 publication-title">Staying on Spec: Real-Time Monitoring under Uncertainty with a Maritime Case Study </h1>
-            <div class="is-size-5 publication-authors">
-              <!-- TODO: Replace with your paper authors and their personal links -->
-              <span class="author-block">
-                <a href="https://elizabethdietrich.github.io/" target="_blank">Elizabeth Dietrich</a><sup>*</sup>,</span>
-                <span class="author-block">
-                  <a href="https://hanna.krasowski.io/" target="_blank">Hanna Krasowski</a><sup>*</sup>,</span>
-                  <span class="author-block">
-                    <a href="https://emircem.com/" target="_blank">Emir Cem Gezer</a>,</span>
-                  <span class="author-block">
-                    <a href="https://www.ntnu.edu/employees/roger.skjetne" target="_blank">Roger Skjetne</a>,</span>
-                    <span class="author-block">
-                    <a href="https://www.ntnu.edu/employees/asgeir.sorensen" target="_blank">Asgeir Johan Sørensen</a>,</span>
-                    <span class="author-block">
-                    <a href="https://people.eecs.berkeley.edu/~arcak/index.html" target="_blank">Murat Arcak</a>
-                    </span>
-              <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
-            </div>
-
-            <!-- TODO: Replace with your institution and conference/journal info, or delete this block -->
-            <!--
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">Institution Name<br>Conference name and year</span>
-              <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
-            </div>
-            -->
-
-            <div class="publication-links">
-              <!-- TODO: Add your Paper/Supplementary PDF link here if desired -->
-              <!--
-              <span class="link-block">
-                <a href="static/pdfs/paper.pdf" target="_blank"
-                class="external-link button is-normal is-rounded is-dark">
-                <span class="icon">
-                  <i class="fas fa-file-pdf"></i>
-                </span>
-                <span>Paper</span>
-              </a>
-              </span>
-              -->
-
-              <!-- TODO: Replace with your GitHub repository URL -->
-              <span class="link-block">
-                <a href="https://anonymous.4open.science/r/pacSTLMaritime-4484" target="_blank"
-                class="external-link button is-normal is-rounded is-dark">
-                <span class="icon">
-                  <i class="fab fa-github"></i>
-                </span>
-                <span>Code</span>
-              </a>
-              </span>
-
-              <!-- TODO: Update with your arXiv paper ID -->
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2608.02811" target="_blank"
-                class="external-link button is-normal is-rounded is-dark">
-                <span class="icon">
-                  <i class="ai ai-arxiv"></i>
-                </span>
-                <span>arXiv</span>
-              </a>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<header class="sos"><div class="wrap">
+  <h1>Staying on Spec: Real-Time Monitoring under Uncertainty with a Maritime Case Study</h1>
+  <p class="authors">
+    <a href="https://elizabethdietrich.github.io/">Elizabeth Dietrich</a><sup>*1</sup>,
+    <a href="https://hanna.krasowski.io/">Hanna Krasowski</a><sup>*1</sup>,
+    <a href="https://emircem.com/">Emir Cem Gezer</a><sup>2</sup>,
+    <a href="https://www.ntnu.edu/employees/roger.skjetne">Roger Skjetne</a><sup>2</sup>,
+    <a href="https://www.ntnu.edu/employees/asgeir.sorensen">Asgeir Johan Sørensen</a><sup>2</sup>,
+    <a href="https://people.eecs.berkeley.edu/~arcak/index.html">Murat Arcak</a><sup>1</sup>
+  </p>
+  <p class="affil"><sup>1</sup>University of California, Berkeley &nbsp; <sup>2</sup>Norwegian University of Science and Technology &nbsp; <sup>*</sup>Equal contribution</p>
+  <p class="venue">IEEE Robotics and Automation Letters, 2026</p>
+  <div class="links">
+    <a class="btn" href="https://arxiv.org/abs/2608.02811">arXiv</a>
+    <a class="btn" href="https://github.com/eadietri/pacSTLMaritime">Code</a>
+  </div>
+</div></header>
 
 
 
