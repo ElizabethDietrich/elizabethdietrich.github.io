@@ -558,6 +558,30 @@ This case study demonstrates the use of pacSTL when combining formalized traffic
     <figure><img src="static/images/fig_robustness_intervals.png" alt="pacSTL robustness intervals over time in still water and waves">
       <figcaption>Smoothed mean of pacSTL robustness intervals (dark, inner band), with 1 standard deviation (light, outer band) in still-water conditions (yellow) and waves (purple) for 8 head-on encounters.</figcaption></figure>
   </div>
+  <style>
+    .sos .clips{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+    .sos .clips figure{margin:0}
+    .sos .clips h3{margin:0 0 10px;text-align:center}
+    .sos .clips video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000}
+    .sos .clips-note{text-align:center;margin:20px auto 0}
+    @media(max-width:800px){.sos .clips{grid-template-columns:1fr}}
+  </style>
+  <h3 style="text-align:center;margin-top:48px">Experiment footage</h3>
+  <div class="clips">
+    <figure>
+      <h3>Still water</h3>
+      <video autoplay muted loop playsinline preload="auto" poster="static/videos/still_water_poster.jpg" aria-label="Still-water experiments comparing pacSTL, STL and TCPA">
+        <source src="static/videos/still_water.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <figure>
+      <h3>Waves</h3>
+      <video autoplay muted loop playsinline preload="auto" poster="static/videos/waves_poster.jpg" aria-label="Experiments in waves comparing pacSTL, STL and TCPA">
+        <source src="static/videos/waves.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+  <p class="note clips-note">Each clip shows pacSTL (top left), STL (top right) and TCPA (bottom left) monitoring the same encounter.</p>
 </div></section>
 <script>
 (function(){
