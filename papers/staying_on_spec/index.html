@@ -88,6 +88,10 @@ footer.sos{padding:32px 0;background:#fff;border-top:1px solid var(--line);color
 .sos .ours{background:#f0eaf9}
 
 .title.is-3::after{background:linear-gradient(90deg,#b79ad9,#6f4fa3)!important}
+
+/* underline for new section headings, matching the old ones */
+.sos h2{display:table;margin:0 auto 28px}
+.sos h2::after{content:"";display:block;height:4px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,#b79ad9,#6f4fa3)}
 </style>
   
 <head>
@@ -617,7 +621,7 @@ This case study demonstrates the use of pacSTL when combining formalized traffic
     'Head-on':{pacSTL:[[4.70,0,1,8],[5.54,0,1,8]],STL:[[7.80,0,.5,6],[8.64,.38,.75,8]],TCPA:[[4.00,0,1,12],[2.95,.1,.9,10]]},
     'Crossing':{pacSTL:[[4.04,0,1,12],[5.61,0,1,12]],STL:[[6.18,.07,1,14],[5.50,.08,1,12]],TCPA:[[4.95,0,1,8],[4.89,0,1,10]]}
   };
-  const col={pacSTL:'#a84a6c',STL:'#bdb4b8',TCPA:'#bdb4b8'};
+  const col={pacSTL:'#6f4fa3',STL:'#cfc9dc',TCPA:'#cfc9dc'};
   const cell=(v,m)=>'<td>'+v.toFixed(2)+'<span class="bar" style="width:'+(v*110)+'px;background:'+col[m]+'"></span></td>';
   function table(c){
     let out='';
