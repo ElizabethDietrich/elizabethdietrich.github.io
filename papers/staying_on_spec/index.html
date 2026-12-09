@@ -558,22 +558,6 @@ This case study demonstrates the use of pacSTL when combining formalized traffic
     <figure><img src="static/images/fig_robustness_intervals.png" alt="pacSTL robustness intervals over time in still water and waves">
       <figcaption>Smoothed mean of pacSTL robustness intervals (dark, inner band), with 1 standard deviation (light, outer band) in still-water conditions (yellow) and waves (purple) for 8 head-on encounters.</figcaption></figure>
   </div>
-  <div class="two text">
-    <div>
-      <h3>Do the offline sets hold up in the water?</h3>
-      <p>In 60 wave trials, only two measured disturbances fell outside the support used for reachability. A support violation does not necessarily mean a reachable set violation.</p>
-      <p>Assuming no distribution shift, the reachable tubes attain \(\epsilon\in[0.026, 0.045]\) in still water and \([0.029, 0.044]\) in waves, with \(\beta=10^{-9}\).</p>
-      <figure><img src="static/images/fig_disturbance_support.png" alt="Measured surge and sway disturbances plotted against the support box">
-        <figcaption>Measured surge and sway disturbances (purple) and the support (teal).</figcaption></figure>
-    </div>
-    <div>
-      <h3>Ablations</h3>
-      <p><b>A harder specification.</b> Detecting the onset of an encounter, pacSTL kept a 100% detection rate with a mean time to evasion of 6.7 s. STL detected it only sporadically.</p>
-      <p><b>Time horizon.</b> Raising \(t_h\) from 10 to 20 moved mean time to evasion from 6.8 s to 4.0 s, with no added computation.</p>
-      <p><b>Vessel type.</b> With the large vessel as ego, mean time to evasion went from 6.8 s to 8.5 s.</p>
-      <p><b>Runtime.</b> Evaluating the optimization problems takes about 0.15 to 0.6 s in a straightforward Python implementation.</p>
-    </div>
-  </div>
 </div></section>
 <script>
 (function(){
