@@ -435,6 +435,37 @@ These contributions facilitate real-time monitoring of complex temporal logic sp
 
 
 
+<section id="reachability" class="sos tint"><div class="wrap">
+  <style>
+    .sos .algo{max-width:860px;margin:32px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+    .sos .algo-title{padding:14px 22px;border-bottom:1px solid var(--line);background:var(--tint);font-family:"Outfit",sans-serif;font-size:1.05rem}
+    .sos .algo-title b{color:var(--deep);margin-right:8px}
+    .sos .algo-body{padding:10px 0}
+    .sos .al{display:grid;grid-template-columns:2.2rem 1fr;column-gap:6px;padding:9px 22px 9px 14px}
+    .sos .al .n{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem;padding-top:2px}
+    .sos .al .t{min-width:0}
+    .sos .al .kw{font-weight:700;color:var(--deep);margin-right:.35em}
+    .sos .al.req,.sos .al.ret{background:var(--tint)}
+    .sos .al.req{border-bottom:1px solid var(--line);margin-bottom:6px}
+    .sos .al.ret{border-top:1px solid var(--line);margin-top:6px}
+  </style>
+
+  <h2>Data-Driven Reachability Analysis with Real-World Disturbances</h2>
+  <p class="lede">We use limited experimental data to characterize a disturbance distribution, then feed it into a simulator to compute reachable sets.</p>
+
+  <div class="algo" role="figure" aria-label="Algorithm 1: Reachability with Real-World Disturbances">
+    <div class="algo-title"><b>Algorithm 1</b>Reachability with Real-World Disturbances</div>
+    <div class="algo-body">
+      <div class="al req"><span class="n"></span><span class="t"><span class="kw">Require</span>real-world data \(\{\delta_r^{(i)}\}_{i=1}^{L}\), simulator \(\Xi\), initial state distribution \(\mu_{\mathcal{X}_0}\), number of samples \(N\), confidence level \(\beta\)</span></div>
+      <div class="al"><span class="n">1</span><span class="t"><span class="kw">Extract</span>disturbance realizations \(\{s^{(i)}\}_{i=1}^{K}\) from \(\{\delta_r^{(i)}\}_{i=1}^{L}\)</span></div>
+      <div class="al"><span class="n">2</span><span class="t"><span class="kw">Build</span>\(S_{\mathcal{D}}\) and \(\mu_{\mathcal{D}}=\mathcal{U}(S_{\mathcal{D}})\)</span></div>
+      <div class="al"><span class="n">3</span><span class="t"><span class="kw">Draw</span>\(x_{0,1},\dots,x_{0,N}\overset{\text{i.i.d.}}{\sim}\mu_{\mathcal{X}_0}\), \(\;d_1,\dots,d_N\overset{\text{i.i.d.}}{\sim}\mu_{\mathcal{D}}\)</span></div>
+      <div class="al"><span class="n">4</span><span class="t"><span class="kw">Simulate</span>trajectories \(\delta^{(i)}=\Xi(t;t_0,x_{0,i},d_i)\), \(i=1,\dots,N\)</span></div>
+      <div class="al"><span class="n">5</span><span class="t"><span class="kw">Compute</span>\(\mathcal{R}_t\)</span></div>
+      <div class="al ret"><span class="n"></span><span class="t"><span class="kw">Return</span>\(\mathcal{R}_t\) with guarantee \(P^{\triangle}\big(P_{\delta\in\mathcal{R}_t}\ge 1-\epsilon_{\mathcal{R}_t}\big)\ge 1-\beta\)</span></div>
+    </div>
+  </div>
+</div></section>
 
 <!--<section class="section" id="reachability">
 <div class="container is-max-desktop">
