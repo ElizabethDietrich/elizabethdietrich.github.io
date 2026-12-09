@@ -555,10 +555,12 @@ These specifications are evaluated using pacSTL, which accounts for uncertainty 
 During experimentation, the ego vessel uses a line-of-sight (LOS) controller to steer towards a specified goal at a desired velocity while continuously monitoring for potential encounters (see below).  
 Once the upper bound on robustness $\mathrm{\overline{h}}$ becomes positive, indicating that an encounter is possible among the behaviors captured by the reachable set, the ego vessel initiates an evasive maneuver by modifying its desired path.
 </p>
-<!-- Wider container so the panoramic side-by-side diagram isn't squeezed into the narrower text column -->
+<!-- Wider container so the panoramic side-by-side diagram isn't squeezed into the narrower text column 
 <div class="container" style="max-width: 95%; padding: 10px;">
 <img class="summary-img" src="static/images/maritime_nav_pic.png" width="100%">
-</div>
+</div>-->
+<figure><img src="static/images/fig_encounter_monitor.png" width="800" alt="">
+    <figcaption>Monitoring on the testbed: the predicted trajectory and PAC-bounded reachable tube of the other vessel give a robustness interval.</figcaption></figure>
   
 <p>
 This case study demonstrates the use of pacSTL when combining formalized traffic rules with data-driven predictions of uncertain system behabior to enable real-time, uncertainty-aware collision avoidance. 
