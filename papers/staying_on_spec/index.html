@@ -362,32 +362,51 @@ Robotic systems must operate under uncertainty while satisfying complex task and
   </div>
 </div>
 </div>
-    
 
-<section class="section hero is-light" id="overview">
-<div class="container is-max-desktop">
-<div class="columns is-centered">
-<div class="column is-full">
-<h2 class="title is-3">Overview</h2>
-<div class="content has-text-justified">
-<p>
-Assessing temporal logic specification compliance under unbounded uncertainty is typically data-intensive. This is especially challenging for multi-agent relative states, as in maritime navigation.
-We build on pacSTL to enable specification monitoring under uncertainty for maritime navigation.
-Deploying pacSTL in the real world requires two key capabilities: (i) PAC-bounded reachable sets representative of real-world behavior, and (ii) a specification formulation that enables real-time evaluation. 
-We address these challenges by developing a sim-to-real calibration procedure that aligns simulated trajectories with the real-world distribution using limited experimental data, and by introducing efficiently evaluatable atomic propositions for maritime navigation.
-These contributions facilitate real-time monitoring of complex temporal logic specifications under uncertainty using offline-computed reachable sets, without requiring a symbolic model of the system.
-</p>
-</div>
-</div>
-</div>
- 
-<!-- Wider container so the panoramic side-by-side diagram isn't squeezed into the narrower text column -->
-<div class="container" style="max-width: 95%; padding: 10px;">
-<img class="summary-img" src="static/images/staying_on_spec_overview_sidebyside.png" width="100%">
-</div>
- 
-</div>
-</section>
+<section id="overview" class="sos"><div class="wrap">
+  <style>
+    .sos .ov-lede{max-width:860px;margin:0 auto 28px}
+    .sos .ov-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:0 auto}
+    .sos .ov-card{background:var(--tint);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+    .sos .ov-card .tag{display:inline-block;font:600 .95rem "Outfit",sans-serif;color:var(--deep);border:2px solid var(--pink);border-radius:999px;padding:1px 12px;margin-bottom:10px}
+    .sos .ov-card .need{font:600 1.2rem/1.3 "Outfit",sans-serif;margin:0 0 16px;max-width:none}
+    .sos .ov-card .how{border-top:1px solid var(--line);padding-top:14px;margin:0;max-width:none}
+    .sos .ov-card .how b{color:var(--deep)}
+    .sos .ov-close{max-width:860px;margin:32px auto 0;border-left:4px solid var(--deep);padding:4px 0 4px 20px}
+    .sos .ov-close p{max-width:none;margin:0}
+    .sos .ov-fig{max-width:1080px;margin:40px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+    .sos .ov-fig img{display:block;width:100%;height:auto;border-radius:10px}
+    @media(max-width:800px){.sos .ov-cards{grid-template-columns:1fr}}
+  </style>
+
+  <h2>Overview</h2>
+
+  <p class="ov-lede">Assessing temporal logic specification compliance under unbounded uncertainty is typically data-intensive. This is especially challenging for multi-agent relative states, as in maritime navigation.
+  We build on pacSTL to enable specification monitoring under uncertainty for maritime navigation.
+  Deploying pacSTL in the real world requires two key capabilities:</p>
+
+  <div class="ov-cards">
+    <div class="ov-card">
+      <span class="tag">i</span>
+      <p class="need">PAC-bounded reachable sets representative of real-world behavior</p>
+      <p class="how"><b>We address this by</b> developing a sim-to-real calibration procedure that aligns simulated trajectories with the real-world distribution using limited experimental data.</p>
+    </div>
+    <div class="ov-card">
+      <span class="tag">ii</span>
+      <p class="need">A specification formulation that enables real-time evaluation</p>
+      <p class="how"><b>We address this by</b> introducing efficiently evaluatable atomic propositions for maritime navigation.</p>
+    </div>
+  </div>
+
+  <p>These contributions facilitate real-time monitoring of complex temporal logic specifications under uncertainty using offline-computed reachable sets, without requiring a symbolic model of the system.</p>
+
+  <!-- Wider container so the panoramic side-by-side diagram isn't squeezed into the narrower text column -->
+  <div class="container" style="max-width: 95%; padding: 10px;">
+  <img class="summary-img" src="static/images/staying_on_spec_overview_sidebyside.png" width="100%">
+  </div>
+
+</div></section>
+
 
 <!-- Drop-in replacement for the #reachability section.
      Matches the Academic Project Page Template (Bulma, MathJax). Flat and restrained;
